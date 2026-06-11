@@ -41,6 +41,7 @@ body{overflow:hidden;}
     aspect-ratio:auto;
     box-shadow:0 20px 60px rgba(0,0,0,.4);
   }
+
 }
 
 .pad{padding:clamp(20px,3.5vw,52px);height:100%;display:flex;flex-direction:column;overflow:hidden;}
@@ -292,12 +293,81 @@ body{overflow:hidden;}
   .slide{transition:opacity .01s;}
 }
 
+
+/* ===== 桌機覆寫(置於最末以確保優先) ===== */
+@media (min-aspect-ratio:13/10){
+  /* ===== 桌機排版優化：垂直置中、放大字級、消除底部空白 ===== */
+  .pad{justify-content:center;padding:clamp(28px,4vw,60px) clamp(32px,4.5vw,68px);}
+  .h2{font-size:clamp(28px,3.4vw,48px);margin-bottom:clamp(20px,2.6vw,34px);}
+  .eyebrow{font-size:clamp(13px,1.3vw,17px);margin-bottom:8px;}
+  /* 內容區不再強制撐滿，跟著標題一起垂直置中 */
+  .split,.two-col,.kc-wrap,.ts-wrap,.tension-wrap,.qa-list,.flow,.four,.toc-grid{flex:0 1 auto;}
+  .split{align-items:center;}
+  .split-img{flex:0 0 45%;}
+  .split-img.sm{flex:0 0 38%;}
+  .split-img svg,.diagram svg,.kc-img svg{max-height:64vh;}
+  /* 字級全面放大 */
+  .lead{font-size:clamp(15px,1.5vw,20px);}
+  .col-h{font-size:clamp(17px,1.8vw,24px);}
+  .col li{font-size:clamp(14px,1.4vw,18px);margin-bottom:11px;}
+  .notebar,.keybar{font-size:clamp(13px,1.3vw,17px);padding:16px 22px;}
+  .qa-list{gap:18px;}
+  .qa-row{padding:18px 24px;}
+  .qa-q{font-size:clamp(17px,1.8vw,23px);}
+  .qa-a{font-size:clamp(13px,1.4vw,18px);}
+  .steps li{font-size:clamp(13.5px,1.4vw,18px);min-height:30px;padding-left:40px;}
+  .steps li::before{width:28px;height:28px;font-size:15px;}
+  .steps{gap:11px;}
+  .ic-row{font-size:clamp(13px,1.35vw,17px);padding:7px 0;}
+  .ic-row span{flex:0 0 104px;}
+  .infocard.dark{padding:18px 24px;margin-bottom:18px;}
+  .sub-h{font-size:clamp(15px,1.55vw,20px);margin-bottom:12px;}
+  .tipbar{font-size:clamp(12px,1.2vw,15px);padding:12px 18px;}
+  .passbar{font-size:clamp(13px,1.3vw,17px);padding:13px 20px;}
+  .mech b{font-size:clamp(15px,1.55vw,20px);}
+  .mech p{font-size:clamp(12.5px,1.25vw,16px);}
+  .mech{padding:14px 18px;}
+  .mc b{font-size:clamp(14px,1.5vw,19px);}
+  .mc span{font-size:clamp(11.5px,1.15vw,15px);}
+  .dtable{font-size:clamp(12.5px,1.25vw,16px);}
+  .dtable td{padding:11px 9px;}
+  .dtable th{padding:10px 9px;}
+  .flow{gap:13px;}
+  .flow-row{padding:15px 20px;}
+  .flow-t b{font-size:clamp(15px,1.65vw,21px);}
+  .flow-t span{font-size:clamp(12px,1.3vw,16px);}
+  .four{gap:13px;}
+  .four-row{padding:16px 20px;}
+  .four-k{font-size:clamp(17px,1.85vw,24px);}
+  .four-v{font-size:clamp(12.5px,1.3vw,16px);}
+  .kc-li li{font-size:clamp(11px,1.1vw,14px);margin-bottom:6px;}
+  .kc-head{font-size:clamp(12px,1.25vw,15px);}
+  .kc-when{font-size:clamp(10px,1.05vw,13px);}
+  .askbar{font-size:clamp(12.5px,1.3vw,16px);}
+  .ts-test{font-size:clamp(12.5px,1.35vw,16px);}
+  .ts-q{font-size:clamp(12.5px,1.3vw,16px);}
+  .ts-a{font-size:clamp(11px,1.15vw,14px);}
+  .ts-h{font-size:clamp(15px,1.55vw,19px);}
+  .toc-grid{align-content:center;gap:16px;grid-template-columns:1fr 1fr;}
+  .toc-card{padding:20px 24px;}
+  .toc-card b{font-size:clamp(15px,1.5vw,19px);}
+  .toc-card span{font-size:clamp(11.5px,1.15vw,14px);}
+  .toc-card .tnum{flex:0 0 40px;height:40px;font-size:15px;}
+  .tension-wrap{gap:clamp(28px,4vw,56px);}
+  .t-note{font-size:clamp(12.5px,1.3vw,16px);}
+  .t-use{font-size:clamp(18px,2.1vw,27px);}
+  .t-how{font-size:clamp(13px,1.4vw,18px);}
+  .t-eg{font-size:clamp(12px,1.2vw,15px);}
+  .t-card{padding:24px;}
+
+}
+
 </style>
 </head>
 <body>
 <div id="app">
   <div id="deck"><section class="slide" data-idx="0" data-type="cover"><div class="cover">
-      <div class="cover-badge">福喜緣 A 單位 · 互動教材</div>
+      <div class="cover-badge">KINESIO TAPING · 互動教材</div>
       <h1 class="cover-title">肌內效貼布<br>貼法圖解大全</h1>
       <p class="cover-sub">原理 · 剪裁 · 張力 · 15 式應用 · 分析思維</p>
       <p class="cover-who">對象：個案管理師 · 社工師 · 護理師　｜　愛迪樂健康促進團隊</p>
